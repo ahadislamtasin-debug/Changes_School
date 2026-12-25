@@ -551,7 +551,7 @@ html.go .hlogo .ink{clip-path:inset(-5% -5% -5% -5%)}
 .about .art.photo img{object-position:50% 30%}
 
 .vstats span{display:block;line-height:1.45;margin-top:6px}
-.vcard{background:#dfe3ea url(assets/img/dance-poster.webp) center/cover no-repeat}
+.vcard{background:#dfe3ea url(assets/img/dance-class-poster.webp) center/cover no-repeat}
 @media (max-width:760px){.vcard figcaption{left:12px;right:12px;bottom:12px;padding:11px 14px;font-size:14.5px}.vcard figcaption small{font-size:10px;margin-bottom:4px}.vcard{aspect-ratio:4/3.2}}
 /* v5: static map that always renders */
 .mapcard{background:#efece6}
@@ -564,6 +564,29 @@ html.go .hlogo .ink{clip-path:inset(-5% -5% -5% -5%)}
 .mapcard .card .btn{padding:11px 18px;font-size:14px}
 .mapcard .attr{position:absolute;right:14px;top:12px;z-index:3;font-size:11px;color:#5b6475;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:6px}
 .mapcard .attr a{color:inherit;text-decoration:underline}
+
+/* v6: real photo cards for clubs and honours */
+.pcard{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.pcard .ph{position:relative;aspect-ratio:4/3;background:#e6e4de}
+.pcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.pcard .ic{position:absolute;left:18px;bottom:-24px;width:50px;height:50px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -12px rgba(19,38,90,.45);z-index:1}
+.pcard .ic svg{width:25px;height:25px;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pcard .ic svg.medal{width:30px;height:30px;stroke:none;margin:0}
+.pcard .tx{padding:38px 22px 24px}
+.pcard .k{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.pcard b{display:block;font:400 21px/1.25 var(--serif);color:var(--ink);margin-top:9px}
+.pcard p{color:var(--muted);font-size:15px;line-height:1.55;margin-top:7px}
+@media (hover:hover){.pcard:hover{transform:translate3d(0,-5px,0);box-shadow:0 36px 60px -44px rgba(19,38,90,.5)}.pcard:hover .ph img{transform:scale(1.045)}}
+.honours .pcard .ph{aspect-ratio:16/10}
+.club-list{grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:640px){.club-list{grid-template-columns:1fr}}
+.schol{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--blue);color:#fff;display:flex;flex-direction:column}
+.schol img{width:100%;aspect-ratio:1280/600;height:auto;object-fit:cover;object-position:50% 70%;display:block}
+.schol figcaption{padding:clamp(22px,2.6vw,34px)}
+.schol .k{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#bcd0f7}
+.schol h3{color:#fff;font-size:clamp(24px,2.4vw,32px);margin-top:10px}
+.schol p{color:#d3def5;margin-top:8px;max-width:58ch}
+@media (max-width:620px){.schol img{aspect-ratio:4/3;object-position:55% 60%}}
 </style>
 </head>
 <body>
@@ -725,7 +748,7 @@ html.go .hlogo .ink{clip-path:inset(-5% -5% -5% -5%)}
       <div class="sec-head">
         <span class="eyebrow rv"><span class="dots"></span>Clubs &amp; activities</span>
         <h2 class="split">Something for <em>every</em> child.</h2>
-        <p class="lead rv">Beyond the classroom, our clubs are where talents are found and friendships are made. Tap a club to read more.</p>
+        <p class="lead rv">Beyond the classroom, our clubs are where talents are found and friendships are made.</p>
       </div>
     </div>
     <div class="club-list" id="clublist"></div>
@@ -738,21 +761,20 @@ html.go .hlogo .ink{clip-path:inset(-5% -5% -5% -5%)}
     <div class="sec-head">
       <span class="eyebrow rv"><span class="dots"></span>Honours</span>
       <h2 class="split">Proud winners, <em>year after year.</em></h2>
-      <p class="lead rv">Recognition earned by our students and teachers, from national newspapers to international awards.</p>
+      <p class="lead rv">Recognition earned by our students and teachers, from national newspapers to international awards, including The Professional Award for academic excellence.</p>
     </div>
     <figure class="honpic rv">
       <img src="assets/img/award-1800.webp" srcset="assets/img/award-1000.webp 1000w, assets/img/award-1800.webp 1800w" sizes="(max-width: 900px) 92vw, 1200px" width="1800" height="1354" alt="Changes School students holding their certificates at the Outstanding Pearson Learner Awards 2026" loading="lazy" decoding="async">
-      <figcaption><span class="k">November 2026</span><b>Outstanding Pearson Learner Awards 2026</b><span>Changes students on stage with Pearson and the British Council, certificates in hand.</span></figcaption>
+      <figcaption><span class="k">November 2026</span><b>Outstanding Pearson Learner Awards 2026</b><span>Changes students with their medals and certificates at the Pearson and British Council awards.</span></figcaption>
     </figure>
     <div class="row" id="honrow"></div>
     <div class="alumni">
-      <div class="big rv">
-        <svg viewBox="0 0 316 431" aria-hidden="true"><use href="#logo" width="316" height="431"/></svg>
-        <h3>Changes Scholarship Awards</h3>
-        <p>Every year we celebrate the students whose O Level and IGCSE results shine, with scholarships that reward hard work and inspire the next class.</p>
-      </div>
+      <figure class="schol rv">
+        <img src="assets/img/hon-achievers-2025-1280.webp" srcset="assets/img/hon-achievers-2025-720.webp 720w, assets/img/hon-achievers-2025-1280.webp 1280w" sizes="(max-width: 980px) 92vw, 58vw" width="1280" height="671" alt="Changes School achievers on stage with their crests at Changes Lit Fest 2025" loading="lazy" decoding="async">
+        <figcaption><span class="k">September 2025</span><h3>Changes Scholarship Awards</h3><p>Every year we celebrate the students whose O Level and IGCSE results shine. Here, our achievers receive their crests at Changes Lit Fest 2025.</p></figcaption>
+      </figure>
       <div class="num rv d1">
-        <b data-count="25">25K</b>
+        <b data-count="29">29K</b>
         <span>Families and friends follow Changes School on Facebook, where school life is shared every week.</span>
       </div>
     </div>
@@ -767,10 +789,10 @@ html.go .hlogo .ink{clip-path:inset(-5% -5% -5% -5%)}
         <span class="eyebrow rv"><span class="dots"></span>Inside our classrooms</span>
         <h2 class="split">Real lessons, <em>real smiles.</em></h2>
         <p class="lead rv">Every week our teachers share a glimpse of their classes. Hundreds of thousands of parents and friends have watched them on Facebook.</p>
-        <div class="vstats rv"><div><b data-count="435">435K</b><span>views on our most-watched class</span></div><div><b data-count="25">25K</b><span>followers on Facebook</span></div></div>
+        <div class="vstats rv"><div><b data-count="435">435K</b><span>views on our most-watched class</span></div><div><b data-count="29">29K</b><span>followers on Facebook</span></div></div>
       </div>
       <figure class="vcard rv">
-        <video id="dv" muted playsinline loop preload="none" disablepictureinpicture poster="assets/img/dance-poster.webp" data-hd="assets/video/dance.mp4" data-sd="assets/video/dance-480.mp4" width="1280" height="720" aria-label="KG-I dance class at Changes School"></video>
+        <video id="dv" muted playsinline loop preload="none" disablepictureinpicture poster="assets/img/dance-class-poster.webp" data-hd="assets/video/dance-class-clear.mp4" data-sd="assets/video/dance-class-480.mp4" data-lite="assets/video/dance-class-360.mp4" width="1280" height="720" aria-label="KG-I dance class at Changes School"></video>
         <figcaption><small>KG-I · Dance class</small>Our adorable KG-I are matching their steps in the Dance class with Ankita Miss.</figcaption>
         <span class="vbadge">89K views</span>
       </figure>
@@ -910,28 +932,28 @@ const ICO = {
   lit: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2.5Z"/><path d="M8 7h7M8 11h5"/>',
   sport: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M3 12h18M5.6 5.6c3.4 2.6 9.4 2.6 12.8 0M5.6 18.4c3.4-2.6 9.4-2.6 12.8 0"/>'
 };
+const pic = (n, w, h, alt, sizes, pos) => `<img src="assets/img/${n}-1280.webp" srcset="assets/img/${n}-720.webp 720w, assets/img/${n}-1280.webp 1280w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ''}>`;
 const CLUBS = [
-  ['art', 'var(--c1)', 'Arts and Craft Club', 'Painting, paper and imagination.', 'Colour fills our classroom walls. Students paint, build and craft, and their work brightens the whole school.'],
-  ['astro', 'var(--c6)', 'Astronomy Club', 'Planets, stars and big questions.', 'Young astronomers explore the night sky, the planets and the science behind them, one curious question at a time.'],
-  ['cult', 'var(--c7)', 'Changes Cultural Club', 'Music, dance and our heritage.', 'Songs, dance and celebrations of Bangladeshi culture, shared on stage throughout the school year.'],
-  ['debate', 'var(--c5)', 'Debate Club', 'Think clearly, speak confidently.', 'Students learn to listen, argue fairly and speak with confidence in front of any audience.'],
-  ['lit', 'var(--c3)', 'Literature and Creative Writing Club', 'Stories, poems and new voices.', 'Readers become writers here: poems, short stories and reviews, shared and celebrated.'],
-  ['sport', 'var(--c4)', 'Sports Club', 'Teamwork, fitness and fair play.', 'Games, sports days and friendly matches that build teamwork, health and school spirit.']
+  ['art', 'var(--c1)', 'Arts and Craft Club', 'October 2026', 'Our youngest artists hold up their work at the Drawing Competition.', 'club-arts', 'Young Changes School students holding up their drawings at the Drawing Competition', '50% 60%'],
+  ['astro', 'var(--c6)', 'Astronomy Club', 'April 2026', 'KG-II explore the sky with the day-and-night models they built themselves.', 'club-astronomy', 'KG-II students holding handmade models of the day and night sky', '50% 60%'],
+  ['cult', 'var(--c7)', 'Changes Cultural Club', 'April 2026', 'Singing in the Bangla New Year on stage at our Boishakh celebration.', 'club-cultural', 'Children in red and white singing on stage at the Boishakh celebration', '50% 60%'],
+  ['debate', 'var(--c5)', 'Debate Club', 'October 2026', 'Trophy in hand after the Changes School Debate Competition 2026.', 'club-debate', 'Students lifting the trophy at the Changes School Debate Competition 2026', '50% 40%'],
+  ['lit', 'var(--c3)', 'Literature and Creative Writing Club', 'September 2025', 'Reciting “Sympathy” by Charles Mackay at Changes Lit Fest 2025.', 'club-literature', 'A student reciting a poem on stage at Changes Lit Fest 2025', '35% 50%'],
+  ['sport', 'var(--c4)', 'Sports Club', 'January 2026', 'Medals and a trophy to share at the Changes Annual Sports.', 'club-sports', 'Students with medals and a trophy at the Changes Annual Sports', '60% 50%']
 ];
-$('#clublist').innerHTML = CLUBS.map((c, i) => `<button class="club rv d${i % 3}" style="--c:${c[1]}" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24">${ICO[c[0]]}</svg></span><span><b>${c[2]}</b><span>${c[3]}</span></span><span class="pl"></span><span class="more">${c[4]}</span></button>`).join('');
-$$('.club').forEach(b => b.addEventListener('click', () => { const o = !b.classList.contains('open'); $$('.club').forEach(x => { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); }); if (o) { b.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } }));
+const CSZ = '(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 30vw';
+$('#clublist').innerHTML = CLUBS.map((c, i) => `<article class="pcard rv d${i % 2}" style="--c:${c[1]}"><div class="ph">${pic(c[5], 1280, 960, c[6], CSZ, c[7])}<span class="ic"><svg viewBox="0 0 24 24">${ICO[c[0]]}</svg></span></div><div class="tx"><span class="k">${c[3]}</span><b>${c[2]}</b><p>${c[4]}</p></div></article>`).join('');
 
 const HON = [
-  ['var(--c5)', 'British Council Scholars Award', 'Recognising our students’ outstanding results in British Council-administered examinations.'],
-  ['var(--c6)', 'Pearson Edexcel High Achievers Award', 'For students achieving top results in Pearson Edexcel qualifications.'],
-  ['var(--c1)', 'The Daily Star Award', 'National recognition from The Daily Star for outstanding results.'],
-  ['var(--c3)', 'The Professional Award', 'Celebrating academic excellence among our senior students.'],
-  ['var(--c4)', 'The Duke of Edinburgh’s International Award', 'Our students take on the challenge of service, skills, fitness and adventure.'],
-  ['var(--c7)', 'Changes Scholarship Awards', 'Our own scholarships, rewarding hard work and inspiring the next class.']
+  ['#00aed8', 'British Council Scholars’ Award', 'October 2025', 'Our 2025 batch on stage at the British Council Partner Schools Scholars’ Award 2025.', 'hon-scholars-award-2025', 'Changes School students on stage with their certificates at the British Council Scholars’ Award 2025', '100% 60%'],
+  ['#1567ad', 'Pearson Edexcel High Achievers', 'November 2025', 'Students and teachers together at the Outstanding Pearson Learner Awards 2025.', 'hon-pearson-learner-2025', 'Changes School students and teachers at the Outstanding Pearson Learner Awards 2025', '50% 60%'],
+  ['#e7362e', 'The Daily Star Award', 'July 2026', 'Medals and a crest for our students at the 25th Daily Star O &amp; A Level Awards.', 'hon-daily-star-2026', 'Changes School students with medals and a crest at the 25th Daily Star O and A Level Awards', '50% 45%'],
+  ['#0ca652', 'The Duke of Edinburgh’s International Award', 'October 2026', 'Receiving a Bronze Standard certificate at our certificate giving ceremony.', 'hon-dofe-bronze-2026', 'A student receiving a Bronze Standard certificate of The Duke of Edinburgh’s International Award', '50% 45%'],
+  ['#e0b400', 'Student of the Year', 'May 2026', 'Our senior students with their Student of the Year and attendance awards.', 'hon-student-of-year-2026', 'Senior students holding framed certificates at the Student of the Year awards', '50% 60%'],
+  ['#ed933a', 'Reputed universities', 'August 2025', 'Celebrating our O Level results. Changesians go on to reputed universities in Bangladesh and abroad.', 'hon-o-level-2025', 'Former O Level students of Changes School celebrating their results with their teachers', '55% 50%']
 ];
 const medal = c => `<svg class="medal" viewBox="0 0 52 52"><path d="M16 2h8l4 14h-8Z" fill="${c}" opacity=".55"/><path d="M36 2h-8l-4 14h8Z" fill="${c}"/><circle cx="26" cy="32" r="16" fill="#fff" stroke="${c}" stroke-width="3"/><path d="m26 24 2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6Z" fill="${c}"/></svg>`;
-$('#honrow').innerHTML = HON.slice(0, 5).map((h, i) => `<article class="hon rv d${i % 3}" style="--c:${h[0]}">${medal(getComputedStyle(R).getPropertyValue(h[0].slice(4, -1)).trim())}<b>${h[1]}</b><p>${h[2]}</p></article>`).join('') +
-  `<article class="hon rv d2" style="--c:var(--c2)">${medal('#f08a24')}<b>Reputed universities</b><p>Changesians have gone on to reputed universities in Bangladesh and abroad.</p></article>`;
+$('#honrow').innerHTML = HON.map((h, i) => `<article class="pcard rv d${i % 3}" style="--c:${h[0]}"><div class="ph">${pic(h[4], 1280, 960, h[5], CSZ, h[6])}<span class="ic">${medal(h[0])}</span></div><div class="tx"><span class="k">${h[2]}</span><b>${h[1]}</b><p>${h[3]}</p></div></article>`).join('');
 
 const MOM = [
   ['phonics', 'Nursery · Phonics', 'Let’s dive into the phonics class of Nursery with Raisa Miss.', '435K views', '1855889595599618'],
@@ -950,28 +972,25 @@ $$('#strip .ill').forEach(el => { el.addEventListener('click', () => { if (!drag
 const closeLb = () => lb.classList.remove('on');
 $('#lbx').addEventListener('click', closeLb); lb.addEventListener('click', e => { if (e.target === lb) closeLb(); }); addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
-/* ---------- video: load when near, play only while visible, recover from stalls ---------- */
+/* ---------- video: download the whole clip first, then play it from memory, so a slow connection can never make it stutter ---------- */
 const dv = $('#dv');
 (() => {
   if (!dv) return;
-  const small = matchMedia('(max-width: 760px)').matches || (navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
-  const want = (small && dv.dataset.sd) ? dv.dataset.sd : dv.dataset.hd;
-  let ready = null, visible = false, tries = 0;
-  const attach = () => ready || (ready = (async () => {
-    let url = want;
-    if (url.startsWith('data:')) url = URL.createObjectURL(await (await fetch(url)).blob()); // single-file build: a blob URL seeks and loops smoothly
-    dv.src = url; dv.preload = 'auto'; dv.load();
-  })());
-  const play = () => { if (!visible) return; const p = dv.play(); p && p.catch(() => {}); };
-  dv.addEventListener('canplay', play);
-  dv.addEventListener('ended', () => { dv.currentTime = 0; play(); });
-  const recover = () => { if (!visible || tries > 3) return; tries++; const t = dv.currentTime; dv.load(); dv.addEventListener('loadeddata', () => { try { dv.currentTime = t; } catch (e) {} play(); }, { once: true }); };
-  dv.addEventListener('error', recover);
-  let stallT; dv.addEventListener('waiting', () => { clearTimeout(stallT); stallT = setTimeout(() => { if (dv.readyState < 3) recover(); }, 4000); });
-  dv.addEventListener('playing', () => { clearTimeout(stallT); dv.parentElement.classList.add('live'); });
-  new IntersectionObserver(e => { if (e[0].isIntersecting) attach(); }, { rootMargin: '900px 0px' }).observe(dv);
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) { attach().then(play); } else dv.pause(); }, { threshold: .25 }).observe(dv);
+  const card = dv.parentElement, nc = navigator.connection || {};
+  const light = matchMedia('(max-width: 900px)').matches || nc.saveData || /2g|3g/.test(nc.effectiveType || '') || (nc.downlink && nc.downlink < 4);
+  const slow = nc.saveData || /2g|3g/.test(nc.effectiveType || '') || (nc.downlink && nc.downlink < 1.2);
+  const want = slow ? dv.dataset.lite : light ? dv.dataset.sd : dv.dataset.hd;
+  let job = null, visible = false;
+  dv.muted = true; dv.defaultMuted = true;
+  const play = () => { if (visible && !document.hidden && dv.src && dv.paused) { const p = dv.play(); p && p.catch(() => {}); } };
+  const get = async () => { for (let i = 0; i < 3; i++) { try { const r = await fetch(want); if (r.ok) return URL.createObjectURL(await r.blob()); } catch (e) {} await new Promise(r => setTimeout(r, 1200 * (i + 1))); } return want; };
+  const load = () => job || (job = get().then(u => { dv.src = u; dv.preload = 'auto'; dv.load(); play(); }));
+  dv.addEventListener('canplaythrough', play);
+  dv.addEventListener('playing', () => card.classList.add('live'));
+  new IntersectionObserver(e => { if (e[0].isIntersecting) load(); }, { rootMargin: '1600px 0px' }).observe(card);
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) { load(); play(); } else dv.pause(); }, { threshold: .15 }).observe(card);
   document.addEventListener('visibilitychange', () => { if (document.hidden) dv.pause(); else play(); });
+  addEventListener('touchstart', play, { once: true, passive: true });
 })();
 
 /* ---------- the seven colours as glossy 3D spheres (shared by the loader and the hero) ---------- */

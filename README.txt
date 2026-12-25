@@ -18,7 +18,7 @@ Before the school goes live on its own domain:
 Contents
   index.html            the page
   assets/img            photos (from the school's Facebook page), map, logo
-  assets/video          dance-class video (720p and a lighter 480p for phones)
+  assets/video          dance-class video (720p, 480p for phones, 360p for slow connections)
   assets/fonts          the two typefaces
   favicon.svg, apple-touch-icon.png, og-image.jpg   icons and share image
 
